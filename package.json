@@ -1,0 +1,21 @@
+{
+  "name": "presentations-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dompurify": "3.4.16",
+    "express": "5.1.0",
+    "katex": "0.19.0",
+    "marked": "18.1.0",
+    "reveal.js": "5.2.1"
+  }
+}

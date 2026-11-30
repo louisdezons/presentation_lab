@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: presentations-lab
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      PRESENTATIONS_DIR: /presentations
+      CODEX_MODEL: ${CODEX_MODEL:-}
+      CODEX_API_KEY: ${CODEX_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - type: bind
+        source: ${PRESENTATIONS_DIR:?Set PRESENTATIONS_DIR in .env}
+        target: /presentations
+      - codex-auth:/home/node/.codex
+      - claude-auth:/home/node/.claude
+    init: true
+    restart: unless-stopped
+volumes:
+  codex-auth:
+  claude-auth:
